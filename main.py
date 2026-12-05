@@ -39,6 +39,9 @@ def main():
         os.makedirs(parent, exist_ok=True)
     with open(source, "rb") as src:
         data = src.read()
+    if not data or not data.startswith(b"\x89PNG\r\n\x1a\n"):
+        sys.stderr.write("invalid cat.png: not a non-empty PNG file\n")
+        return 1
     with open(output, "wb") as dst:
         dst.write(data)
     os.chmod(output, 0o644)
